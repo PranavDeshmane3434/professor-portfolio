@@ -1,0 +1,15 @@
+{
+  "name": "professor-portfolio-monorepo",
+  "private": true,
+  "workspaces": ["frontend","backend"],
+  "scripts": {
+    "dev": "concurrently \"npm run --workspace=frontend dev\" \"npm run --workspace=backend dev\"",
+    "backend-dev": "npm run --workspace=backend dev",
+    "frontend-dev": "npm run --workspace=frontend dev",
+    "extract-pdfs": "node scripts/extractPDFs.js",
+    "install-all": "npm install && npm run --workspace=frontend install && npm run --workspace=backend install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
